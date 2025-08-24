@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope for Street Children</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #F0F8FF; /* Light blue background */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: #FF4500; /* Red header */
+            color: white;
+            padding: 5px 20px; /* Reduced padding to shift content upwards */
+            display: flex;
+            flex-direction: column; /* Stack name and content vertically */
+            align-items: flex-start; /* Align to the left */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+
+        .organization-name {
+            text-align: center;
+            width: 100%;
+            padding: 5px 0; /* Minimal padding for name */
+        }
+
+        .organization-name h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .organization-name p {
+            margin: 2px 0 0;
+            font-size: 14px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding-top: 5px; /* Space between name and other elements */
+        }
+
+        .logo-placeholder {
+            width: 60px; /* Reduced size */
+            height: 60px; /* Reduced size */
+            background-color: #FFD700; /* Yellow logo background */
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 50%;
+            font-size: 16px; /* Adjusted font size */
+            position: absolute; /* Position absolutely for top-left */
+            top: 5px; /* Align with header padding */
+            left: 20px; /* Align with header padding */
+            z-index: 1001; /* Ensure it stays above other content */
+        }
+
+        .donate-btn-container {
+            margin-top: 0; /* Removed margin to align with logo */
+        }
+
+        #donate-btn {
+            background: #FFD700; /* Yellow background */
+            color: #333;
+            border: none;
+            width: 50px; /* Square shape */
+            height: 50px;
+            cursor: pointer; /* Restore cursor */
+            border-radius: 8px; /* Slightly rounded square */
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.3s;
+            /* Placeholder for manual link - replace data-link with your URL */
+            data-link="https://your-payment-link-here.com"; /* Add your payment link here */
+        }
+
+        #donate-btn:hover {
+            background: #FFC107; /* Darker yellow on hover */
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: white;
+            margin-bottom: 4px;
+            border-radius: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00CED1; /* Cyan hover effect */
+        }
+
+        #menu-toggle {
+            display: none;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 20px;
+            background-color: #E0FFFF; /* Light cyan background */
+        }
+
+        section {
+            margin-bottom: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid, .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column for one partner */
+            gap: 20px;
+            justify-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 40px;
+            color: #00CED1; /* Cyan icons */
+            margin-bottom: 10px;
+        }
+
+        .partner-logo {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            height: 150px;
+            width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* Contact */
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #00CED1; /* Cyan icons */
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 8px;
+            display: block; /* Ensure proper display */
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        input, textarea {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #007BFF; /* Blue button */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3; /* Darker blue on hover */
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            font-size: 24px;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .fa-facebook:hover { color: #3b5998; }
+        .fa-instagram:hover { color: #e1306c; }
+        .fa-youtube:hover { color: #ff0000; }
+        .fa-tiktok:hover { color: #000000; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .organization-name {
+                padding: 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                padding-top: 5px;
+            }
+
+            .logo-placeholder {
+                position: static; /* Reset to static for mobile */
+                margin-bottom: 10px;
+            }
+
+            .hamburger {
+                display: flex;
+                position: absolute;
+                top: 15px;
+                right: 20px;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #FF4500; /* Red background for dropdown */
+                padding: 10px;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 9;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            #menu-toggle:checked ~ nav ul {
+                display: flex;
+            }
+
+            .title h1 {
+                font-size: 20px;
+            }
+
+            .title p {
+                font-size: 14px;
+            }
+
+            #donate-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 12px;
+            }
+        }
+
+        /* Home Section */
+        #home {
+            position: relative;
+            padding: 60px 20px;
+            text-align: center;
+            background: url('hero-image-placeholder.jpg') center/cover no-repeat; /* Replace with actual image */
+        }
+
+        #home .hero-content {
+            background: rgba(255, 255, 255, 0.8); /* Semi-transparent white overlay */
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        #home h2, #home p {
+            color: #333; /* Dark gray text for visibility */
+        }
+
+        #home h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="organization-name">
+            <h1>HOPE FOR STREET CHILDREN</h1>
+            <p>Our Children, Our Future</p>
+        </div>
+        <div class="header-content">
+            <div class="logo-placeholder">Logo</div>
+            <div class="donate-btn-container">
+                <button id="donate-btn">Donate</button> <!-- Replace data-link with your payment link -->
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="hero-content">
+                <h2>Welcome to Hope for Street Children</h2>
+                <p>Empowering the future one child at a time.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-home"></i>
+                    <h3>Home</h3>
+                    <p>Explore our mission and impact.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>About Us</h3>
+                    <p>Learn more about our mission.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Services</h3>
+                    <p>Our programs and initiatives.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Events</h3>
+                    <p>Upcoming events and fundraisers.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-blog"></i>
+                    <h3>Blog</h3>
+                    <p>Latest news and stories.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Contact Us</h3>
+                    <p>Get in touch with us.</p>
+                </div>
+            </div>
+            <h2>Our Partners</h2>
+            <div class="partners-grid">
+                <div class="partner-logo">Partner Logo</div>
+            </div>
+        </section>
+
+        <section id="about" hidden>
+            <h2>About Us</h2>
+            <p>We are a non-profit organization dedicated to providing hope and support to street children in Ghana. Our mission is to offer education, healthcare, and shelter to those in need.</p>
+        </section>
+
+        <section id="services" hidden>
+            <h2>Services</h2>
+            <p>Our services include education programs, health checkups, counseling, and vocational training for street children.</p>
+        </section>
+
+        <section id="events" hidden>
+            <h2>Events</h2>
+            <p>Join us for our upcoming fundraisers, community outreach programs, and volunteer opportunities.</p>
+        </section>
+
+        <section id="blog" hidden>
+            <h2>Blog</h2>
+            <div class="blog-grid">
+                <div class="card">
+                    <h3>Blog Post 1: Success Stories</h3>
+                    <p>Read about the children we've helped.</p>
+                </div>
+                <div class="card">
+                    <h3>Blog Post 2: Upcoming Events</h3>
+                    <p>Join us in our next fundraiser.</p>
+                </div>
+                <div class="card">
+                    <h3>Blog Post 3: Volunteer Experiences</h3>
+                    <p>Hear from our volunteers.</p>
+                </div>
+                <div class="card">
+                    <h3>Blog Post 4: Impact Reports</h3>
+                    <p>Our annual impact summary.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" hidden>
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> Phone: +233-123-456-789</p>
+                <p><i class="fas fa-envelope"></i> Email: info@hopeforstreetchildren.org</p>
+                <p><i class="fas fa-map-marker-alt"></i> Location: 17 Israel Djan Street, Amasaman, Accra-Ghana</p>
+            </div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.997253715249!2d-0.3051230852308855!3d5.702590895865432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9f3b6b3b3b3b%3A0x5b6b3b3b3b3b3b3b!2sAmasaman%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1724524800000!5m2!1sen!2sgh" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <h3>Contact Form</h3>
+            <form action="mailto:info@hopeforstreetchildren.org" method="post" enctype="text/plain">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p>© Hope for Street Children | Developed by: CyberSphere Integrated Solutions</p>
+    </footer>
+
+    <script>
+        // Navigation
+        const sections = document.querySelectorAll('main section');
+        const navLinks = document.querySelectorAll('nav a');
+        const menuToggle = document.getElementById('menu-toggle');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                sections.forEach(section => {
+                    section.hidden = section.id !== targetId;
+                });
+                menuToggle.checked = false;
+            });
+        });
+
+        // Show home by default
+        sections.forEach(section => section.hidden = section.id !== 'home');
+
+        // Donate Button Redirect
+        const donateBtn = document.getElementById('donate-btn');
+        donateBtn.onclick = function() {
+            const paymentLink = donateBtn.getAttribute('data-link'); // Get the manual link
+            if (paymentLink && paymentLink !== "https://your-payment-link-here.com") {
+                window.location.href = paymentLink; // Redirect to the manual link
+            } else {
+                alert('Please add a valid payment link to the data-link attribute of the Donate button.');
+            }
+        };
+    </script>
+    </html>
